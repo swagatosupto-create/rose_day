@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rose Day for Madam Ji 🌹</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(#2b001f, #000);
+  color: #fff;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+/* Pages */
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 30px 15px;
+}
+.page.active {
+  display: block;
+}
+
+/* Big Rose */
+.big-rose {
+  font-size: 120px;
+  animation: float 4s ease-in-out infinite;
+  margin: 30px 0;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-25px); }
+}
+
+/* Buttons */
+button {
+  background: #e6005c;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 30px;
+  color: white;
+  font-size: 18px;
+  margin-top: 22px;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(255,0,100,.6);
+  transition: transform 0.3s;
+}
+
+button:hover {
+  transform: scale(1.06);
+}
+
+/* Typing text */
+#typing {
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 620px;
+  margin: 20px auto;
+  min-height: 160px;
+  white-space: pre-line;
+}
+
+/* Rose rain */
+.rose {
+  position: fixed;
+  top: -40px;
+  font-size: 24px;
+  animation: fall linear forwards;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Soft Romantic Background Music -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/03/06/audio_9b0c7e2b5c.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <div class="big-rose">🌹</div>
+  <h1>Happy Rose Day</h1>
+  <h2>Madam Ji ❤️</h2>
+  <button onclick="goPage2()">Make a Rose 🌹</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div id="typing"></div>
+
+  <button onclick="scrollToRose()">Let's dig in 💕</button>
+
+  <div class="big-rose">🌹</div>
+
+  <button onclick="roseRain()">Touch the Rose 🌹</button>
+</div>
+
+<script>
+/* Page switch */
+function goPage2() {
+  document.getElementById("page1").classList.remove("active");
+  document.getElementById("page2").classList.add("active");
+  startTyping();
+}
+
+/* Slow romantic typing effect */
+const text = `Rose Day is not just about a flower for me, Madam Ji.
+
+It’s about the softness of your presence,
+the beauty of your smile,
+and the quiet way you color my life.
+
+Every rose reminds me of you —
+gentle, strong, and unforgettable. 🌹`;
+
+let i = 0;
+
+function startTyping() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+
+    let delay = 110;
+    if (text.charAt(i) === "," || text.charAt(i) === ".") delay = 400;
+    if (text.charAt(i) === "\n") delay = 600;
+
+    i++;
+    setTimeout(startTyping, delay);
+  }
+}
+
+/* Scroll to rose */
+function scrollToRose() {
+  document.querySelectorAll(".big-rose")[1]
+    .scrollIntoView({ behavior: "smooth" });
+}
+
+/* Rose rain */
+function roseRain() {
+  for (let j = 0; j < 180; j++) {
+    const r = document.createElement("div");
+    r.className = "rose";
+    r.innerHTML = "🌹";
+    r.style.left = Math.random() * 100 + "vw";
+    r.style.animationDuration = 3 + Math.random() * 4 + "s";
+    document.body.appendChild(r);
+
+    setTimeout(() => r.remove(), 7000);
+  }
+}
+</script>
+
+</body>
+</html>
